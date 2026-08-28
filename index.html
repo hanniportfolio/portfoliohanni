@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hannilyn Galario — Virtual Assistant Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:      #efe6d6;
+    --paper-2:    #e7dcc7;
+    --card:       #f7f1e4;
+    --ink:        #23241f;
+    --ink-soft:   #55564c;
+    --navy:       #1c2b3a;
+    --stamp:      #b23a2e;
+    --teal:       #2f5d59;
+    --line:       #c9bd9f;
+    --line-soft:  #ddd3ba;
+    --shadow: 0 1px 0 rgba(35,36,31,0.06);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--stamp); outline-offset:3px; }
+
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- textures ---------- */
+  .paper-texture{
+    background-image:
+      radial-gradient(rgba(35,36,31,0.035) 0.6px, transparent 0.6px);
+    background-size:5px 5px;
+  }
+
+  /* ---------- top bar : case file header ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .topbar-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 0; font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);
+  }
+  .topbar-inner span.dot{ color:var(--stamp); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:76px 0 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.35fr 0.9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:820px){
+    .hero-grid{ grid-template-columns:1fr; gap:40px; }
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal); margin:0 0 18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:1px; background:var(--teal); display:inline-block;
+  }
+
+  h1.name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(44px, 6.4vw, 74px);
+    line-height:0.98;
+    margin:0 0 20px;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+  }
+  .role-line{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:19px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    line-height:1.55;
+    margin:0 0 30px;
+  }
+  .role-line strong{ color:var(--ink); font-weight:600; }
+
+  .hero-cta{
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+    padding:13px 22px;
+    border:1px solid var(--navy);
+    background:var(--navy);
+    color:var(--paper);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{ background:var(--teal); border-color:var(--teal); transform:translateY(-1px); }
+  .btn.ghost{
+    background:transparent; color:var(--navy);
+  }
+  .btn.ghost:hover{ background:var(--navy); color:var(--paper); }
+
+  /* ---- badge photo panel ---- */
+  .badge-panel{
+    position:relative;
+    justify-self:center;
+  }
+  .badge-card{
+    width:270px;
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    padding:18px;
+    position:relative;
+    animation:settle .7s ease both;
+  }
+  @keyframes settle{
+    from{ opacity:0; transform:translateY(10px) rotate(-1.2deg); }
+    to{ opacity:1; transform:translateY(0) rotate(-1.2deg); }
+  }
+  .badge-photo{
+    width:100%; aspect-ratio:1/1.05;
+    background:
+      repeating-linear-gradient(135deg, rgba(28,43,58,0.08) 0 2px, transparent 2px 10px),
+      linear-gradient(160deg, #34495a, #1c2b3a);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--navy);
+  }
+  .badge-initials{
+    font-family:'Fraunces', serif; font-weight:600; font-size:56px; color:var(--paper);
+    letter-spacing:.02em;
+  }
+  .badge-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:.04em; color:var(--ink-soft);
+    margin-top:14px; display:flex; justify-content:space-between; text-transform:uppercase;
+  }
+  .stamp{
+    position:absolute; top:-18px; right:-26px;
+    width:104px; height:104px;
+    border:2.5px solid var(--stamp);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-14deg);
+    color:var(--stamp);
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    text-align:center; line-height:1.35;
+    background:rgba(247,241,228,0.6);
+    mix-blend-mode:multiply;
+  }
+  .stamp::before{
+    content:""; position:absolute; inset:6px; border:1px solid var(--stamp); border-radius:50%;
+  }
+  @media (max-width:820px){ .badge-panel{ justify-self:start; } }
+
+  /* ---------- section shell ---------- */
+  section{ padding:68px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:38px;
+    flex-wrap:wrap;
+  }
+  .sec-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--stamp);
+    letter-spacing:.06em;
+  }
+  h2.sec-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(26px,3.4vw,36px);
+    margin:0; color:var(--navy); letter-spacing:-0.01em;
+  }
+  .sec-rule{ flex:1; height:1px; background:var(--line); min-width:40px; }
+
+  /* ---------- about ---------- */
+  .about-body{
+    display:grid; grid-template-columns:0.9fr 1.4fr; gap:48px;
+  }
+  @media (max-width:760px){ .about-body{ grid-template-columns:1fr; gap:24px; } }
+  .field-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--ink-soft); margin-bottom:8px;
+  }
+  .about-lede{
+    font-family:'Fraunces', serif; font-size:22px; font-weight:500; font-style:italic;
+    color:var(--ink); line-height:1.5; margin:0;
+  }
+  .about-copy{ font-size:16px; line-height:1.75; color:var(--ink-soft); margin:0; }
+  .about-copy + .about-copy{ margin-top:16px; }
+
+  /* ---------- skills : case tickets ---------- */
+  .ticket-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  @media (max-width:820px){ .ticket-grid{ grid-template-columns:1fr; } }
+  .ticket{
+    background:var(--card); border:1px solid var(--line);
+    padding:26px 24px; position:relative;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .ticket:hover{ transform:translateY(-3px); box-shadow:0 10px 22px rgba(28,43,58,0.10); }
+  .ticket-top{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-soft); margin-bottom:16px;
+  }
+  .status-chip{
+    padding:3px 8px; border:1px solid var(--teal); color:var(--teal);
+    font-size:9.5px; letter-spacing:.06em;
+  }
+  .ticket h3{
+    font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin:0 0 10px; color:var(--navy);
+  }
+  .ticket p{ font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0; }
+
+  /* ---------- education : log ---------- */
+  .log{ border-top:1px solid var(--line); }
+  .log-row{
+    display:grid; grid-template-columns:170px 1fr;
+    gap:24px; padding:22px 0; border-bottom:1px solid var(--line-soft);
+  }
+  @media (max-width:640px){ .log-row{ grid-template-columns:1fr; gap:6px; } }
+  .log-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.05em;
+    color:var(--stamp); text-transform:uppercase; align-self:start; padding-top:2px;
+  }
+  .log-row h3{ font-family:'Fraunces', serif; font-size:18px; margin:0 0 4px; color:var(--navy); font-weight:600; }
+  .log-row .school{ font-size:13.5px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; margin-bottom:8px; }
+  .log-row p{ font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0; max-width:62ch; }
+
+  /* ---------- experience : case files ---------- */
+  .case-list{ display:flex; flex-direction:column; gap:20px; }
+  .case{
+    background:var(--card); border:1px solid var(--line);
+    padding:28px 30px;
+    display:grid; grid-template-columns:220px 1fr; gap:28px;
+  }
+  @media (max-width:760px){ .case{ grid-template-columns:1fr; gap:14px; } }
+  .case-id{
+    font-family:'IBM Plex Mono', monospace; color:var(--ink-soft); font-size:12px;
+  }
+  .case-id b{ display:block; color:var(--navy); font-size:15px; font-family:'Fraunces', serif; font-weight:600; margin-bottom:6px; }
+  .case-status{
+    display:inline-block; margin-top:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.06em;
+    text-transform:uppercase; color:#fff; background:var(--teal); padding:4px 9px;
+  }
+  .case ul{ margin:0; padding-left:18px; font-size:14.5px; line-height:1.7; color:var(--ink-soft); }
+  .case ul li{ margin-bottom:6px; }
+  .case ul li::marker{ color:var(--stamp); }
+
+  /* ---------- organizations : calibration notes ---------- */
+  .notes-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:820px){ .notes-grid{ grid-template-columns:1fr; } }
+  .note{
+    border-left:3px solid var(--stamp);
+    padding:4px 0 4px 20px;
+  }
+  .note p.q{
+    font-family:'Fraunces', serif; font-style:italic; font-size:15.5px;
+    line-height:1.65; color:var(--ink); margin:0 0 14px;
+  }
+  .note .role{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); line-height:1.7; }
+  .note .role b{ color:var(--navy); }
+
+  /* ---------- tech stack : inventory ---------- */
+  .inv-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--line); }
+  @media (max-width:760px){ .inv-grid{ grid-template-columns:1fr; } }
+  .inv-col{ padding:26px 26px; border-left:1px solid var(--line); }
+  .inv-col:first-child{ border-left:none; }
+  @media (max-width:760px){ .inv-col{ border-left:none; border-top:1px solid var(--line); } .inv-col:first-child{ border-top:none; } }
+  .inv-col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--stamp); margin:0 0 14px;
+  }
+  .inv-col ul{ margin:0; padding:0; list-style:none; }
+  .inv-col li{
+    font-size:14px; color:var(--ink); padding:8px 0; border-bottom:1px dashed var(--line-soft);
+  }
+  .inv-col li:last-child{ border-bottom:none; }
+
+  /* ---------- footer / cta ---------- */
+  footer{
+    background:var(--navy); color:var(--paper); padding:80px 0 50px;
+  }
+  .foot-inner{ text-align:center; }
+  .foot-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:#8fb0ab; margin-bottom:18px;
+  }
+  footer h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(32px,5vw,54px);
+    margin:0 0 30px; letter-spacing:-0.01em;
+  }
+  .foot-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase;
+    padding:15px 30px; background:var(--stamp); color:#fff; border:1px solid var(--stamp);
+    text-decoration:none; display:inline-flex; gap:10px; align-items:center;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .foot-btn:hover{ background:#8d2c22; transform:translateY(-1px); }
+  .foot-meta{
+    margin-top:44px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#7c8a95;
+    letter-spacing:.05em;
+  }
+</style>
+</head>
+<body class="paper-texture">
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Portfolio Dossier <span class="dot">·</span> H. Galario</span>
+      <span>Status: <span class="dot">●</span> Available for engagement</span>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Virtual Assistant · Ex-BPO Quality Assurance</p>
+        <h1 class="name">Hannilyn Galario</h1>
+        <p class="role-line">Four years spent auditing calls, coaching agents, and tightening broken processes at <strong>Startek Philippines</strong> — now bringing that same discipline for accuracy to inboxes, calendars, and client operations.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#experience">Review the case history</a>
+          <a class="btn ghost" href="#contact">Open an engagement</a>
+        </div>
+      </div>
+      <div class="badge-panel">
+        <div class="badge-card">
+          <div class="badge-photo"><img src="hanni.jpg" alt="Hannilyn Galario" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="badge-meta">
+            <span>ID · VA-2026</span>
+            <span>Cleared</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Case Summary</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="about-body">
+        <div>
+          <div class="field-label">Filed by</div>
+          <p class="about-lede">"I'm confident handling data entry, email management, scheduling, and client support — and excited to help clients stay organized."</p>
+        </div>
+        <div>
+          <p class="about-copy">Hi, I'm Hanni. I have a background as a Quality Analyst and Supervisor in the BPO industry, where I built strong skills in communication, organization, and attention to detail. Across roles as a Quality Assurance Analyst and Supervisor, I managed performance monitoring, report analysis, and process improvements — plus supervised agents, which sharpened my ability to manage multiple responsibilities efficiently without losing accuracy under pressure.</p>
+          <p class="about-copy">I'm new to the Virtual Assistant field, but my experience in a fast-paced environment has prepared me well for remote administrative work. I bring professionalism and efficiency to help clients stay organized and reach their goals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Skills & Expertise</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket">
+          <div class="ticket-top"><span>Case 001</span><span class="status-chip">Core</span></div>
+          <h3>Administrative Support &amp; Data Management</h3>
+          <p>Managing reports, organizing files, and maintaining accurate records. Skilled in MS Office (Excel, Word, PowerPoint) and handling confidential information.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><span>Case 002</span><span class="status-chip">Core</span></div>
+          <h3>Communication &amp; Client Support</h3>
+          <p>Professional communication, email management, and coordination. Handles client inquiries, prepares reports, keeps information flowing between teams.</p>
+        </div>
+        <div class="ticket">
+          <div class="ticket-top"><span>Case 003</span><span class="status-chip">Core</span></div>
+          <h3>Quality Assurance &amp; Training</h3>
+          <p>Monitoring agent performance, giving feedback, and running training sessions to improve quality and process understanding. Sharp at spotting what needs fixing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Education Log</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="log">
+        <div class="log-row">
+          <div class="log-tag">Entry 05</div>
+          <div>
+            <h3>Bachelor of Science in Business Administration (BSBA)</h3>
+            <div class="school">Mindanao State University — Marawi City</div>
+            <p>Core areas of business management, finance, and administration. Built a strong foundation in organizational operations, client relations, and office management — skills that align closely with virtual assistance and administrative support work.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <div class="log-tag">Entry 04</div>
+          <div>
+            <h3>Computer Hardware Servicing</h3>
+            <div class="school">Butuan City of Arts and Trades</div>
+            <p>Technical-vocational program focused on computer assembly, repair, and maintenance, with hands-on troubleshooting and system setup.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <div class="log-tag">Entry 03</div>
+          <div>
+            <h3>Bookkeeping</h3>
+            <div class="school">Butuan City of Arts and Trades</div>
+            <p>Fundamentals of financial recordkeeping, account management, and business documentation.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <div class="log-tag">Entry 02</div>
+          <div>
+            <h3>High School Diploma</h3>
+            <div class="school">Libertad National High School</div>
+            <p>Strong academic foundation and interpersonal skills, built through school-based activities that developed teamwork and communication.</p>
+          </div>
+        </div>
+        <div class="log-row">
+          <div class="log-tag">Entry 01</div>
+          <div>
+            <h3>Elementary Education</h3>
+            <div class="school">Malitbog Central Elementary School</div>
+            <p>Basic education that established early discipline and study habits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Work Experience</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="case-list">
+        <div class="case">
+          <div class="case-id">
+            <b>Supervisor &amp; Quality Assurance</b>
+            Startek Philippines
+            <span class="case-status">Closed · Promoted from</span>
+          </div>
+          <ul>
+            <li>Conducted regular call and transaction audits to ensure compliance with quality standards and client expectations.</li>
+            <li>Provided coaching and feedback to agents, improving accuracy and customer satisfaction scores.</li>
+            <li>Trained new hires and existing team members on process updates and quality metrics.</li>
+            <li>Contributed to a 20% improvement in team quality performance through structured monitoring and feedback.</li>
+          </ul>
+        </div>
+        <div class="case">
+          <div class="case-id">
+            <b>Escalation Team Specialist</b>
+            Startek Philippines
+            <span class="case-status">Closed · Resolved</span>
+          </div>
+          <ul>
+            <li>Handled complex and high-priority customer cases requiring in-depth issue resolution.</li>
+            <li>Coordinated with multiple departments to resolve escalated concerns and ensure customer satisfaction.</li>
+            <li>Maintained detailed case documentation and follow-ups for timely closure and service recovery.</li>
+            <li>Recognized for professionalism and empathy in managing sensitive customer interactions.</li>
+          </ul>
+        </div>
+        <div class="case">
+          <div class="case-id">
+            <b>Customer Service Specialist</b>
+            Startek Philippines
+            <span class="case-status">Closed · Resolved</span>
+          </div>
+          <ul>
+            <li>Delivered high-quality customer service via phone and digital platforms, resolving inquiries with accuracy and care.</li>
+            <li>Consistently met and exceeded KPIs, including call handling time and customer satisfaction scores.</li>
+            <li>Assisted in documenting common customer issues to support process improvement initiatives.</li>
+            <li>Built strong rapport with customers, enhancing overall service experience and retention.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="organizations">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Calibration Notes</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="notes-grid">
+        <div class="note">
+          <p class="q">"Contributed to the development and implementation of quality monitoring tools that improved team performance accuracy and efficiency, and supported initiatives aimed at customer satisfaction and service excellence."</p>
+          <div class="role"><b>Role:</b> Quality Assurance Team Member<br><b>Org:</b> Startek Philippines</div>
+        </div>
+        <div class="note">
+          <p class="q">"Collaborated with team leaders and QA specialists to analyze performance trends and provide actionable insights. Helped standardize quality evaluation forms and reporting procedures across departments."</p>
+          <div class="role"><b>Role:</b> Quality Support Committee<br><b>Org:</b> Startek Philippines</div>
+        </div>
+        <div class="note">
+          <p class="q">"Assisted in mentoring new QA trainees and facilitated refresher sessions to strengthen quality consistency. Participated in internal calibration sessions to align evaluation standards with client expectations."</p>
+          <div class="role"><b>Role:</b> Training and Calibration Support<br><b>Org:</b> Startek Philippines</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">Equipment Inventory</h2>
+        <span class="sec-rule"></span>
+      </div>
+      <div class="inv-grid">
+        <div class="inv-col">
+          <h4>Lead Tracking &amp; CRM</h4>
+          <ul>
+            <li>ServiceNow</li>
+            <li>Startek Internal CRM Tools</li>
+            <li>Ticket &amp; escalation tracking systems</li>
+          </ul>
+        </div>
+        <div class="inv-col">
+          <h4>Management &amp; Communication</h4>
+          <ul>
+            <li>Microsoft Teams</li>
+            <li>Outlook</li>
+            <li>Google Workspace (Docs, Sheets, Drive, Meet)</li>
+            <li>SharePoint for internal documentation</li>
+          </ul>
+        </div>
+        <div class="inv-col">
+          <h4>Outreach Tools</h4>
+          <ul>
+            <li>Excel (advanced functions, pivot tables, data validation)</li>
+            <li>PowerPoint for report presentation</li>
+            <li>Word for documentation</li>
+            <li>Data tracking templates &amp; audit logs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap foot-inner">
+      <p class="foot-eyebrow">Case Open · Ready for Assignment</p>
+      <h2>Let's work<br>together.</h2>
+      <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;">
+        <a class="foot-btn" href="https://www.linkedin.com/in/hannilyn-galario-467681251/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+        <span style="font-family:'IBM Plex Mono', monospace;font-size:14px;color:var(--paper);letter-spacing:.02em;">Hannigalario@gmail.com</span>
+      </div>
+      <p class="foot-meta">Hannilyn Galario · Virtual Assistant · Remote, Philippines</p>
+    </div>
+  </footer>
+
+</body>
+</html>
